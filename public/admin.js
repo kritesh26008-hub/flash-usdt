@@ -71,6 +71,8 @@
     $('#stVol').textContent = fmt(orders.reduce((s, o) => s + Number(o.amountUSDT || 0), 0));
     $('#setRate').value = settings.rate;
     $('#setMin').value = settings.minAmount;
+    const sumToggle = $('#setShowSummary');
+    if (sumToggle) sumToggle.checked = settings.showOrderSummary !== false;
     updatePreview();
     renderWallets();
     renderOrders();
@@ -132,6 +134,8 @@
 
   async function saveSettings() {
     adminError('');
+    const sumToggle = $('#setShowSummary');
+    if (sumToggle) settings.showOrderSummary = sumToggle.checked;
     try {
       settings = await api('/api/admin/settings', { method: 'POST', body: JSON.stringify(settings) });
       renderAll();
@@ -164,8 +168,17 @@
             <option value="rejected" ${o.status === 'rejected' ? 'selected' : ''}>Rejected</option>
           </select>
         </td>
+        <td><button class="btn btn-ghost btn-sm order-del" data-id="${o.id}" data-tx="${escapeHtml(o.txId)}" style="color:#ff8589">Delete</button></td>
       </tr>`).join('');
     tb.querySelectorAll('.thumb').forEach((img) => img.addEventListener('click', () => openProof(img.dataset.proof)));
+    tb.querySelectorAll('.order-del').forEach((btn) => btn.addEventListener('click', async () => {
+      if (!confirm('Delete order ' + btn.dataset.tx + '? The user will no longer be able to track it.')) return;
+      try {
+        await api('/api/admin/orders/' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
+        toast('Order deleted');
+        await reloadAll();
+      } catch (e) { adminError(e.message); }
+    }));
     tb.querySelectorAll('.order-status').forEach((sel) => sel.addEventListener('change', async () => {
       try {
         await api('/api/admin/orders/' + encodeURIComponent(sel.dataset.id), { method: 'PATCH', body: JSON.stringify({ status: sel.value }) });

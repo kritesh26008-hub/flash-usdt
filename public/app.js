@@ -48,6 +48,12 @@
     if (Number(amt.value) < settings.minAmount) amt.value = settings.minAmount;
     const hero = $('#heroAmount'); hero.min = settings.minAmount;
     if (Number(hero.value) < settings.minAmount) hero.value = settings.minAmount;
+    // Admin can delete/hide the Order summary card from /admin > Settings.
+    // When off, remove it from the page completely so no user can see it.
+    if (settings.showOrderSummary === false) {
+      const card = $('#sideSummaryCard');
+      if (card) card.remove();
+    }
     renderRateTable();
     updateCalc();
     renderWallets();

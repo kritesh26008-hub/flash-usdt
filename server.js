@@ -32,6 +32,9 @@ function defaultDb() {
       // No default/fake wallets. Payment addresses appear only after
       // the admin adds and activates real wallets in /admin.
       wallets: [],
+      // Admin can turn this off in /admin > Settings: the Order summary
+      // card is then removed from the user panel completely.
+      showOrderSummary: true,
     },
     orders: [],
   };
@@ -132,6 +135,7 @@ function publicSettings() {
   return {
     rate: db.settings.rate,
     minAmount: db.settings.minAmount,
+    showOrderSummary: db.settings.showOrderSummary !== false,
     wallets: db.settings.wallets.filter((w) => w.active && w.address),
   };
 }
@@ -234,12 +238,20 @@ async function handleApi(req, res, url) {
         address: String(w.address || '').trim().slice(0, 80),
         active: !!w.active,
       })).filter((w) => w.address);
-      db.settings = { rate, minAmount, wallets };
+      const showOrderSummary = typeof body.showOrderSummary === 'boolean' ? body.showOrderSummary : (db.settings.showOrderSummary !== false);
+      db.settings = { rate, minAmount, wallets, showOrderSummary };
       saveDb();
       return sendJson(res, 200, db.settings);
     }
 
     const m = url.pathname.match(/^\/api\/admin\/orders\/([^/]+)$/);
+    if (req.method === 'DELETE' && m) {
+      const idx = db.orders.findIndex((x) => x.id === m[1] || x.txId === m[1]);
+      if (idx < 0) return sendJson(res, 404, { error: 'Order not found' });
+      db.orders.splice(idx, 1);
+      saveDb();
+      return sendJson(res, 200, { ok: true });
+    }
     if (req.method === 'PATCH' && m) {
       const o = db.orders.find((x) => x.id === m[1] || x.txId === m[1]);
       if (!o) return sendJson(res, 404, { error: 'Order not found' });

@@ -25,7 +25,7 @@ After deploy you get one URL (for example `https://your-app.up.railway.app`):
 ## Admin flow (`/admin`)
 
 - **Wallets** — add multiple USDT addresses for TRC20 and BEP20, label them, turn them on/off, delete, then **Save wallets**. Active wallets appear on the user payment screen.
-- **Settings** — rate (Flash USDT per 1 USDT) and minimum amount, with a live preview (22 USDT = 213.55 Flash USDT at the default rate).
+- **Settings** — rate (Flash USDT per 1 USDT) and minimum amount, with a live preview (22 USDT = 213.55 Flash USDT at the default rate). Also a switch to delete/hide the **Order summary** card on the user panel — when off, no user can see it.
 - **Orders** — every order with TX ID, amount, destination wallet and payment screenshot (click thumbnail to view full). Set status to Processing / Completed / Rejected. Users see the new status when they track their TX ID.
 - **Overview** — total orders, processing, completed, USDT volume.
 
@@ -70,6 +70,7 @@ Before accepting real payments:
 | GET | `/api/admin/settings` / `orders` | Admin data (token required) |
 | POST | `/api/admin/settings` | Save rate, minimum and wallets |
 | PATCH | `/api/admin/orders/:id` | Update order status |
+| DELETE | `/api/admin/orders/:id` | Delete order (user can no longer track it) |
 
 ## Design
 

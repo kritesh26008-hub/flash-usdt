@@ -107,7 +107,7 @@
       <div class="panel" style="padding:0;overflow:hidden">
         <div style="overflow-x:auto">
           <table class="mini-table">
-            <thead><tr><th>TX ID</th><th>Date</th><th>You receive / Paid</th><th>Network</th><th>Destination wallet</th><th>Proof</th><th>Status</th></tr></thead>
+            <thead><tr><th>TX ID</th><th>Date</th><th>You receive / Paid</th><th>Network</th><th>Destination wallet</th><th>Proof</th><th>Status</th><th>Delete</th></tr></thead>
             <tbody id="orderRows"></tbody>
           </table>
         </div>
@@ -131,6 +131,10 @@
         <div class="calc-out" style="margin-bottom:20px">
           <span class="k">Preview — minimum order</span>
           <span class="v" style="font-size:20px"><span id="prevMin">22</span> USDT = <span id="prevFlash">213.55</span><small>Flash USDT</small></span>
+        </div>
+        <div class="field" style="margin-bottom:24px">
+          <label class="switch"><input type="checkbox" id="setShowSummary" checked> Show Order summary card on user panel</label>
+          <div class="hint">Turn this off and save to delete/hide the Order summary card (You pay / You receive / Payment network) from users. No user will see it. Turn it back on to show it again.</div>
         </div>
         <button class="btn btn-accent" id="saveSettingsBtn">Save settings</button>
       </div>
