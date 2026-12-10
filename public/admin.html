@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Flash USDT</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginWrap">
+  <div class="panel login-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+      <span class="logo-mark">T</span><span style="font-size:17px;font-weight:600">Flash USDT admin</span>
+    </div>
+    <h3 style="margin-bottom:6px">Sign in</h3>
+    <p class="hint">Enter the admin password set in your server environment (ADMIN_PASSWORD).</p>
+    <div class="err" id="loginErr"></div>
+    <div class="field">
+      <label for="pw">Password</label>
+      <input class="input" id="pw" type="password" autocomplete="current-password" placeholder="Admin password">
+    </div>
+    <button class="btn btn-accent" id="loginBtn" style="width:100%;justify-content:center">Open admin panel</button>
+    <p style="color:var(--text-3);font-size:13px;margin:16px 0 0">Default password is <span class="mono">admin123</span> only for the first test. Change ADMIN_PASSWORD in Railway before accepting real payments.</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="admin-shell hidden" id="adminApp">
+  <aside class="sidebar">
+    <div class="side-logo"><span class="logo-mark">T</span> Flash USDT</div>
+    <nav class="side-nav">
+      <button data-view="overview" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10m0 0V6m0 4h16M20 20V4"/></svg> Overview</button>
+      <button data-view="wallets"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg> Wallets</button>
+      <button data-view="orders"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg> Orders</button>
+      <button data-view="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg> Settings</button>
+    </nav>
+    <div class="side-foot">
+      <a class="link-btn" href="/" style="display:block">Open user panel</a>
+      <a class="link-btn" href="https://t.me/FastChangerr" target="_blank" rel="noopener" style="display:block;color:var(--accent)">@FastChangerr</a>
+      <button class="link-btn" id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="err" id="adminErr"></div>
+
+    <!-- OVERVIEW -->
+    <section id="view-overview">
+      <h1>Overview</h1>
+      <p class="sub" id="overviewDate">Orders and volume from your user panel.</p>
+      <div class="stats-grid">
+        <div class="stat"><div class="k">Total orders</div><div class="v" id="stTotal">0</div><div class="d">All time</div></div>
+        <div class="stat"><div class="k">Processing</div><div class="v" id="stProc">0</div><div class="d">Waiting for your check</div></div>
+        <div class="stat"><div class="k">Completed</div><div class="v" id="stDone">0</div><div class="d">Confirmed orders</div></div>
+        <div class="stat"><div class="k">Volume</div><div class="v" id="stVol" style="font-size:24px">0.00</div><div class="d">USDT paid, all orders</div></div>
+      </div>
+      <div class="panel">
+        <h3>Next steps</h3>
+        <p class="hint" style="margin-bottom:12px">Set your real wallet addresses in Wallets, check the rate in Settings, then open Orders to confirm payments.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" data-goto="wallets">Set wallet addresses</button>
+          <button class="btn btn-ghost btn-sm" data-goto="orders">Review orders</button>
+          <button class="btn btn-ghost btn-sm" data-goto="settings">Check rate and minimum</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLETS -->
+    <section id="view-wallets" class="hidden">
+      <h1>Wallets</h1>
+      <p class="sub">Add as many USDT wallets as you need, for TRC20 and BEP20. Only active wallets are shown to users on the payment screen.</p>
+      <div class="panel">
+        <h3>Add a wallet</h3>
+        <p class="hint">After adding, press Save wallets below.</p>
+        <div class="form-grid">
+          <div class="field"><label for="wNet">Network</label>
+            <select class="input" id="wNet"><option value="TRC20">USDT · TRC20</option><option value="BEP20">USDT · BEP20</option></select></div>
+          <div class="field"><label for="wLabel">Label</label>
+            <input class="input" id="wLabel" type="text" placeholder="Primary TRC20 wallet"></div>
+        </div>
+        <div class="field"><label for="wAddr">Wallet address</label>
+          <input class="input mono-in" id="wAddr" type="text" placeholder="Paste the full address" autocomplete="off" spellcheck="false">
+          <div class="hint" id="wAddrHint">TRC20 addresses start with T. BEP20 addresses start with 0x.</div>
+        </div>
+        <button class="btn btn-accent btn-sm" id="addWalletBtn">Add wallet</button>
+      </div>
+
+      <div class="panel">
+        <h3>Saved wallets</h3>
+        <p class="hint">Turn a wallet off to hide it from the user payment screen. Delete removes it completely.</p>
+        <div id="walletRows"></div>
+        <button class="btn btn-primary" id="saveWalletsBtn" style="margin-top:20px">Save wallets</button>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="view-orders" class="hidden">
+      <h1>Orders</h1>
+      <p class="sub">New orders arrive as Processing with the payment screenshot attached. Check the screenshot and the destination wallet, then set the status.</p>
+      <div class="panel" style="padding:0;overflow:hidden">
+        <div style="overflow-x:auto">
+          <table class="mini-table">
+            <thead><tr><th>TX ID</th><th>Date</th><th>You receive / Paid</th><th>Network</th><th>Destination wallet</th><th>Proof</th><th>Status</th></tr></thead>
+            <tbody id="orderRows"></tbody>
+          </table>
+        </div>
+        <div class="empty hidden" id="ordersEmpty">No orders yet. Orders from the user panel will appear here.</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="hidden">
+      <h1>Settings</h1>
+      <p class="sub">The rate and minimum shown to users everywhere. Example at the current rate: 22 USDT = 213.55 Flash USDT.</p>
+      <div class="panel">
+        <div class="form-grid">
+          <div class="field"><label for="setRate">Flash USDT per 1 USDT</label>
+            <input class="input mono-in" id="setRate" type="number" step="0.0001" min="0.0001">
+            <div class="hint">Current default 9.7068 gives 22 USDT = 213.55 Flash USDT.</div></div>
+          <div class="field"><label for="setMin">Minimum order (USDT)</label>
+            <input class="input mono-in" id="setMin" type="number" step="1" min="1">
+            <div class="hint">Orders below this amount are rejected on the user panel and the server.</div></div>
+        </div>
+        <div class="calc-out" style="margin-bottom:20px">
+          <span class="k">Preview — minimum order</span>
+          <span class="v" style="font-size:20px"><span id="prevMin">22</span> USDT = <span id="prevFlash">213.55</span><small>Flash USDT</small></span>
+        </div>
+        <button class="btn btn-accent" id="saveSettingsBtn">Save settings</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- proof modal -->
+<div class="modal-bg" id="proofModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div><div class="mono" id="proofTitle" style="font-size:16px">Payment screenshot</div><div style="color:var(--text-3);font-size:13px" id="proofMeta"></div></div>
+      <button class="btn btn-ghost btn-sm" id="proofClose">Close</button>
+    </div>
+    <img class="proof-big" id="proofImg" alt="Payment screenshot">
+    <div id="proofSummary" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/admin.js"></script>
+</body>
+</html>

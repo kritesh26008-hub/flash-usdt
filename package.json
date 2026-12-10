@@ -1,0 +1,13 @@
+{
+  "name": "flash-usdt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flash USDT buy flow: user panel at / and admin panel at /admin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
